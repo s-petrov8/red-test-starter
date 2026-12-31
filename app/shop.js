@@ -26,7 +26,6 @@ document.querySelector('#add').addEventListener('click', () => {
 });
 
 document.querySelector('#theme').addEventListener('click', () => {
-    document.body.dataset.platform = navigator.userAgentData.platform;
     document.body.classList.toggle('dark');
     message.textContent = document.body.classList.contains('dark')
         ? 'Dark theme on'
