@@ -41,8 +41,8 @@ document.querySelector('#order').addEventListener('click', async () => {
         },
         body: JSON.stringify({ items }),
     });
-    const { number } = await response.json();
-    message.textContent = `Order ${number} placed`;
+    const { id } = await response.json();
+    message.textContent = `Order ${id} placed`;
 });
 
 draw();
