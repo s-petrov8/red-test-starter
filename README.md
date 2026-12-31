@@ -7,3 +7,5 @@ npm ci
 npx playwright install
 npx playwright test
 ```
+
+The shop runs on http://localhost:3000.
