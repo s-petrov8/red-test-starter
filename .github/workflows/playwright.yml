@@ -25,3 +25,14 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+  why-is-my-test-red:
+    needs: test
+    if: failure()
+    permissions:
+      actions: read
+      contents: read
+    uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@15639dce80197be2821de57f32ef19ae6b04ad28
+    with:
+      agent_log: true
+    secrets:
+      oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
