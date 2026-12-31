@@ -1,6 +1,6 @@
 /** Adds up a cart, in euros. */
 export function total(items) {
-    const sum = items.reduce((all, item) => all + item.price * item.count, 0);
+    const sum = items.reduce((all, item) => all + Math.round(item.price * 10) / 10 * item.count, 0);
     return Math.round(sum * 100) / 100;
 }
 
