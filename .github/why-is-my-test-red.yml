@@ -1,0 +1,3 @@
+test_workflow: limits-check.yml
+artifact_prefix: evidence-run-
+test_paths: [tests, playwright.config.ts]
