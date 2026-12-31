@@ -1,0 +1,29 @@
+name: No AI check
+on:
+  push:
+    branches: [no-ai-check]
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install dependencies
+        run: |
+          echo "npm error code E404"
+          exit 1
+  no-report:
+    needs: test
+    if: failure()
+    permissions:
+      actions: read
+      contents: read
+    uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@15639dce80197be2821de57f32ef19ae6b04ad28
+    secrets:
+      oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  no-key:
+    needs: test
+    if: failure()
+    permissions:
+      actions: read
+      contents: read
+    uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@15639dce80197be2821de57f32ef19ae6b04ad28
