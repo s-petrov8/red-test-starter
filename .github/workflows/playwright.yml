@@ -1,7 +1,7 @@
 name: Playwright Tests
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, action-try ]
   pull_request:
     branches: [ main, master ]
 jobs:
@@ -28,11 +28,13 @@ jobs:
   why-is-my-test-red:
     needs: test
     if: failure()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     permissions:
       actions: read
       contents: read
-    uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@15639dce80197be2821de57f32ef19ae6b04ad28
-    with:
-      agent_log: true
-    secrets:
-      oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+    - uses: s-petrov8/why-is-my-test-red@3a3b2c9894490d8e9d9fbb60c292c571ae9a821d
+      with:
+        oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        agent_log: true
