@@ -31,7 +31,7 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@15639dce80197be2821de57f32ef19ae6b04ad28
+    uses: why-is-my-test-red/playwright/.github/workflows/analyse.yml@15639dce80197be2821de57f32ef19ae6b04ad28
     with:
       agent_log: true
     secrets:
