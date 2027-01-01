@@ -6,6 +6,14 @@ let orders = 1000;
 
 createServer(async (request, response) => {
     if (request.method === 'POST' && request.url === '/api/orders') {
+        let body = '';
+        for await (const chunk of request) body += chunk;
+        const order = JSON.parse(body);
+        if (!order.item?.length) {
+            response.writeHead(400, { 'content-type': 'application/json' });
+            response.end(JSON.stringify({ error: 'The order is empty' }));
+            return;
+        }
         orders += 1;
         response.writeHead(201, { 'content-type': 'application/json' });
         response.end(JSON.stringify({ number: orders }));
