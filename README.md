@@ -9,3 +9,5 @@ npx playwright test
 ```
 
 The shop runs on http://localhost:3000.
+
+Run one test with npx playwright test -g total.
